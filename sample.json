@@ -1,0 +1,26 @@
+[
+  {
+    "id": "E2",
+    "timestamp": "2026-01-01T11:05:00+01:00",
+    "source": "endpoint",
+    "event": "Process started"
+  },
+  {
+    "id": "E1",
+    "timestamp": "2026-01-01T10:00:00Z",
+    "source": "auth",
+    "event": "Login"
+  },
+  {
+    "id": "E3",
+    "timestamp": "2026-01-01T10:08:00Z",
+    "source": "network",
+    "event": "Connection"
+  },
+  {
+    "id": "E1",
+    "timestamp": "2026-01-01T10:00:00Z",
+    "source": "auth",
+    "event": "Login"
+  }
+]
