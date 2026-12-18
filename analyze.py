@@ -3,6 +3,7 @@ from datetime import datetime, timezone
 
 def analyze(events):
     seen = {}
+    variants = {}
     conflicts = []
     duplicates = 0
     for event in events:
@@ -13,12 +14,14 @@ def analyze(events):
         item["timestamp"] = time.astimezone(timezone.utc).isoformat()
         event_id = item["id"]
         if event_id in seen:
-            if item == seen[event_id]:
+            if item in variants[event_id]:
                 duplicates += 1
             else:
+                variants[event_id].append(item)
                 conflicts.append({"id": event_id, "first": seen[event_id], "conflict": item})
         else:
             seen[event_id] = item
+            variants[event_id] = [item]
     return {"timeline": sorted(seen.values(), key=lambda e: (e["timestamp"], e["id"])),
             "duplicates": duplicates, "conflicts": conflicts}
 
