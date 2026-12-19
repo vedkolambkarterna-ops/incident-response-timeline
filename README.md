@@ -26,6 +26,35 @@ E1 appears twice in the input. The first occurrence stays in the timeline. Each 
 
 Three unique events in timestamp order, plus one duplicate count.
 
+## Distinguish a duplicate from a conflict
+
+Rewrite the last E1 timestamp in a different time zone. It still represents the same instant. Changing the event description then creates a conflict while the timeline retains the original event.
+
+Run from the repository root in Bash or Zsh.
+
+```sh
+python <<'PY'
+import json
+from analyze import analyze
+
+with open("sample.json", encoding="utf-8") as source:
+    data = json.load(source)
+
+data[-1]["timestamp"] = "2026-01-01T11:00:00+01:00"
+for label in ("Login", "Logout"):
+    data[-1]["event"] = label
+    report = analyze(data)
+    print(label, report["duplicates"], len(report["conflicts"]), report["timeline"][0]["event"])
+PY
+```
+
+Expected output
+
+```text
+Login 1 0 Login
+Logout 0 1 Login
+```
+
 ## Analyst workflow
 
 Review timestamps, source provenance and conflicting records before drawing conclusions. Events do not establish attribution or compromise.
